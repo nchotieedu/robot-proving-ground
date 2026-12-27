@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nchotieedu/robot-proving-ground/schema/pgp-0-episode.schema.json",
+  "title": "PGP-0 flight-recorder episode record (draft v0.1)",
+  "description": "One JSONL record per episode. Field names come from docs/pgp-0/protocol-draft-v0.1.md section 7 and are intended to freeze at the day-14 freeze. STATUS: DRAFT.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "episode_id",
+    "run_id",
+    "timestamp_start",
+    "timestamp_end",
+    "protocol_version",
+    "arm_id",
+    "policy_id",
+    "policy_checkpoint",
+    "task_id",
+    "condition",
+    "perturbation_params_ref",
+    "sim_or_hw",
+    "seed",
+    "trial_index",
+    "instruction_text",
+    "instruction_variant",
+    "time_budget_s",
+    "time_to_success_s",
+    "success",
+    "failure_label_primary",
+    "failure_label_secondary",
+    "object_set_id",
+    "layout_id",
+    "camera_setup_id",
+    "lighting_lux",
+    "video_paths",
+    "log_paths",
+    "operator_id",
+    "labeler_id",
+    "notes"
+  ],
+  "$defs": {
+    "failure_label_id": {
+      "type": "string",
+      "enum": [
+        "NO_GRASP",
+        "SLIP_DROP",
+        "WRONG_OBJECT",
+        "MISPLACE",
+        "COLLISION",
+        "INCOMPLETE_TIMEOUT",
+        "EXTERNAL_INTERRUPT",
+        "SYSTEM_FAULT"
+      ]
+    },
+    "failure_label": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/failure_label_id" }
+      ]
+    }
+  },
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique episode identifier within the dataset."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the run that produced this episode."
+    },
+    "timestamp_start": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "Episode start time, ISO 8601 / RFC 3339 with timezone."
+    },
+    "timestamp_end": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "Episode end time, ISO 8601 / RFC 3339 with timezone."
+    },
+    "protocol_version": {
+      "const": "pgp-0-v0.1",
+      "description": "Protocol version string from the protocol draft."
+    },
+    "arm_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Robot arm identifier."
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Policy identifier (e.g. ACT, SmolVLA, pi0.5, GR00T N1.x)."
+    },
+    "policy_checkpoint": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Checkpoint reference for the evaluated policy."
+    },
+    "task_id": {
+      "type": "string",
+      "enum": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"],
+      "description": "Provisional task id from configs/pgp-0/tasks.v0.1.yaml."
+    },
+    "condition": {
+      "type": "string",
+      "enum": ["nominal", "P1", "P2", "P3", "P4", "P5", "P6"],
+      "description": "Nominal or perturbation condition."
+    },
+    "perturbation_params_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reference to the applied perturbation parameters (e.g. configs/pgp-0/perturbations.v0.1.yaml#P1, or 'nominal')."
+    },
+    "sim_or_hw": {
+      "type": "string",
+      "enum": ["sim", "hw"],
+      "description": "Simulation or hardware episode; never merged in reporting."
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Deterministic seed derived from (run_id, arm_id, policy_id, task_id, condition, trial_index)."
+    },
+    "trial_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero-based trial index within the cell."
+    },
+    "instruction_text": {
+      "type": ["string", "null"],
+      "description": "Task instruction shown to the policy, or null when not applicable."
+    },
+    "instruction_variant": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Zero-based P5 instruction variant index; null when not applicable."
+    },
+    "time_budget_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Time budget for the trial in seconds (90 s in the draft protocol)."
+    },
+    "time_to_success_s": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Seconds to success, or null when the trial did not succeed."
+    },
+    "success": {
+      "type": "boolean",
+      "description": "Binary task success, judged from camera + object end state."
+    },
+    "failure_label_primary": {
+      "$ref": "#/$defs/failure_label",
+      "description": "Required when success=false; must be null when success=true."
+    },
+    "failure_label_secondary": {
+      "$ref": "#/$defs/failure_label",
+      "description": "Optional secondary label for ambiguous failures; null on success."
+    },
+    "object_set_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the object set used."
+    },
+    "layout_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the start layout used."
+    },
+    "camera_setup_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the camera setup used."
+    },
+    "lighting_lux": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Measured workspace illuminance in lux, or null when not measured."
+    },
+    "video_paths": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Paths to video files for this episode (may be empty in sim)."
+    },
+    "log_paths": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Paths to obs/action/timing stream files for this episode."
+    },
+    "operator_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Operator or run driver identifier."
+    },
+    "labeler_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Labeler identifier."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Free-text notes; null when none."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "success": { "const": true } },
+        "required": ["success"]
+      },
+      "then": {
+        "properties": {
+          "failure_label_primary": { "type": "null" },
+          "failure_label_secondary": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "success": { "const": false } },
+        "required": ["success"]
+      },
+      "then": {
+        "properties": {
+          "failure_label_primary": { "$ref": "#/$defs/failure_label_id" }
+        }
+      }
+    }
+  ]
+}

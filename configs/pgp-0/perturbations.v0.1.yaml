@@ -1,0 +1,40 @@
+# PGP-0 perturbations P1–P6.
+# Source: docs/pgp-0/protocol-draft-v0.1.md section 4 (verbatim codes, names, draft sim values and hardware setup).
+# STATUS: DRAFT — sim values and hardware setup instructions freeze at day 14. Not a benchmark result.
+protocol_version: pgp-0-v0.1
+status: draft
+freeze_target: day 14
+applies_on_top_of: nominal
+perturbations:
+  - id: P1
+    name: "Camera viewpoint"
+    sim: "Move/add camera pose by 20 cm lateral and 15° yaw; no new static features"
+    hardware: "Re-aim one camera 20 cm lateral / 15°; wrist camera unchanged"
+  - id: P2
+    name: "Lighting"
+    sim: "Directional light intensity reduced 60%, shifted 30° elevation, cooler colour"
+    hardware: "Dim panel to 60% and angle from side; add small glare source; record lux at workspace"
+  - id: P3
+    name: "Clutter / background"
+    sim: "Add 4 distractor objects (fixed set) around workspace; randomise their yaw"
+    hardware: "Same 4 distractors in fixed start positions (3 layouts)"
+  - id: P4
+    name: "Object swap"
+    sim: "Replace target object with fixed same-affordance alternative (different colour, ±20% size, ±30% weight)"
+    hardware: "Same physical swap kit"
+  - id: P5
+    name: "Instruction paraphrase"
+    sim: "Three fixed rewrites of the task instruction fed at trial start (e.g., \"put the cube in the ring\" / \"move the block to the green target\" / \"place it in the circle\"); list locked"
+    hardware: "Same; for policies using language, list locked; for ACT, noted as N/A (report separately)"
+  - id: P6
+    name: "Occlusion / human motion"
+    sim: "Scripted occluder enters view for 1.5 s at a fixed cue (e.g., 30% of nominal task time), then leaves; no contact"
+    hardware: "Scripted human hand/forearm enters workspace zone for ~1.5 s at cue, withdraws; no object contact"
+p5_na_for_policies:
+  - ACT
+notes:
+  - "Each perturbation is applied on top of the nominal condition, for every task, identically across policies."
+  - "Sim values and hardware setup instructions are fixed at day-14 freeze (draft values above)."
+  - "P5 is N/A for policies without a language input (ACT); report as N/A, not zero."
+  - "A trial counts under a perturbation only if the nominal setup + perturbation are both applied and verified (checklist or automated check)."
+  - "Reset procedure between trials is fixed and documented (objects back to start, distractors unchanged, camera/lighting re-verified, arm home pose)."

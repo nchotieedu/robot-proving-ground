@@ -1,0 +1,76 @@
+# PGP-0 protocol configuration (draft v0.1).
+# Source: docs/pgp-0/protocol-draft-v0.1.md sections 2, 3 and 5.
+# STATUS: DRAFT — planned arms, policies, trial minimums and conditions are provisional until the day-14 freeze.
+protocol_version: pgp-0-v0.1
+status: draft
+freeze_target: day 14
+source_doc: docs/pgp-0/protocol-draft-v0.1.md
+
+question: "When the world moves — camera shifted, lights dimmed, clutter added, object swapped, instruction reworded, someone reaches in — which open robot arms + open AI policies keep working, and how do they fail?"
+
+arms:
+  primary:
+    id: SO-101
+    role: primary
+  second:
+    id: second-arm
+    role: replica
+    preferred: SO-101
+    fallback: "Reachy Mini Lite only if it arrives inside the pilot"
+  reporting: "Each arm is its own report; numbers are never pooled across arms."
+
+# 4 named policies (plus one alternative only if time allows and the day-30 gate approves).
+policies:
+  - id: ACT
+    name: ACT
+    role: baseline
+    language_input: false
+  - id: SmolVLA
+    name: SmolVLA
+    role: candidate
+    language_input: true
+  - id: pi0.5
+    name: π0.5
+    role: candidate
+    language_input: true
+  - id: GR00T N1.x
+    name: GR00T N1.x
+    role: candidate
+    language_input: true
+policies_alternative_allowed: true
+policies_locked_at: day 30
+
+conditions:
+  - nominal
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+
+trial_minimums:
+  hardware: 5
+  sim: 20
+  unit: "per cell (policy × task × condition, per arm)"
+
+time_budget_s: 90
+
+evaluation:
+  sim_or_hw:
+    - sim
+    - hw
+  sim_vs_hardware_reporting: "reported separately, never merged"
+  intervals: "Wilson 95% interval for proportions"
+  retention: "s_pert / s_nom; if s_nom = 0, report undefined and do not impute; report absolute and retention; never publish retention without the denominator"
+  retention_interval: "bootstrap interval over trials"
+  aggregate_views: "per task (mean over 10 tasks) and overall (pooled successes/trials), with cell counts shown"
+  composite_score: false
+  double_labelling_fraction: 0.10
+
+refs:
+  tasks: configs/pgp-0/tasks.v0.1.yaml
+  perturbations: configs/pgp-0/perturbations.v0.1.yaml
+  failure_taxonomy: configs/pgp-0/failure-taxonomy.v0.1.yaml
+  episode_schema: schema/pgp-0-episode.schema.json
+  stream_schema: schema/pgp-0-stream.schema.json

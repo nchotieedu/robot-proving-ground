@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgp-harness"
+version = "0.1.0"
+description = "The Robot Proving Ground — PGP-0 Reliability Harness scaffold (draft v0.1)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "The Robot Proving Ground contributors" }]
+keywords = ["robot", "reliability", "benchmark", "pgp-0", "draft"]
+# Core install and CI use light dependencies only (stdlib + PyYAML + jsonschema + pytest).
+dependencies = [
+  "PyYAML==6.0.5",
+  "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+]
+# Optional extras for later workstreams. Neither is installed in CI and neither
+# is wired into the sim smoke placeholder: the MuJoCo backend and the LeRobot
+# adapter are documented seams only (see src/pgp/adapters/lerobot_adapter.py).
+mujoco = [
+  "mujoco==4.2.0",
+]
+lerobot = [
+  "lerobot==0.7.1",
+]
+
+[project.urls]
+Repository = "https://github.com/nchotieedu/robot-proving-ground"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

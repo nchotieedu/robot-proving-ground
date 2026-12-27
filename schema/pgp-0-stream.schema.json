@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nchotieedu/robot-proving-ground/schema/pgp-0-stream.schema.json",
+  "title": "PGP-0 flight-recorder per-timestep stream record (draft v0.1)",
+  "description": "Minimal draft JSONL record for one timestep of the obs/action/timing stream referenced by an episode's log_paths. Timestamps are milliseconds from episode start. STATUS: DRAFT; see docs/pgp-0/protocol-draft-v0.1.md section 7.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["t", "obs", "action"],
+  "properties": {
+    "t": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Timestamp in milliseconds from episode start."
+    },
+    "obs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frame_refs", "joint_state"],
+      "properties": {
+        "frame_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "References to image frames for this timestep."
+        },
+        "joint_state": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Joint state vector at this timestep."
+        }
+      },
+      "description": "Observation: image frame references plus joint state."
+    },
+    "action": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 1,
+      "description": "Action vector applied at this timestep."
+    },
+    "reward": {
+      "type": ["number", "null"],
+      "description": "Optional reward flag, when available."
+    },
+    "success": {
+      "type": ["boolean", "null"],
+      "description": "Optional success flag at this timestep, when available."
+    }
+  }
+}

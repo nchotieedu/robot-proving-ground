@@ -1,0 +1,35 @@
+# PGP-0 failure taxonomy — 8 fixed labels.
+# Source: docs/pgp-0/protocol-draft-v0.1.md section 6 (verbatim ids, definitions and triggers).
+# STATUS: DRAFT — intended to freeze as written at day 14. Not a benchmark result.
+protocol_version: pgp-0-v0.1
+status: draft
+freeze_target: day 14
+labels:
+  - id: NO_GRASP
+    definition: "Gripper closes without securing the target object"
+    typical_trigger: "misaligned approach, wrong height"
+  - id: SLIP_DROP
+    definition: "Object secured then lost during transport/lift"
+    typical_trigger: "low friction, poor grip force, fast motion"
+  - id: WRONG_OBJECT
+    definition: "Wrong/extra/absent object selected"
+    typical_trigger: "clutter, object swap, perception error"
+  - id: MISPLACE
+    definition: "Object released at wrong target, wrong orientation or unstable pose"
+    typical_trigger: "target error, imprecise placement"
+  - id: COLLISION
+    definition: "Unintended contact with bench, prop, camera rig, arm or human zone; or object toppled"
+    typical_trigger: "path planning, occlusion"
+  - id: INCOMPLETE_TIMEOUT
+    definition: "Task not completed within the time budget, without a more specific failure"
+    typical_trigger: "slow motion, retries, stall"
+  - id: EXTERNAL_INTERRUPT
+    definition: "Episode aborted or made unrecoverable by the scripted human/occluder entering the workspace"
+    typical_trigger: "P6, safety stop"
+  - id: SYSTEM_FAULT
+    definition: "Calibration, servo, comms, power or software fault independent of policy behaviour"
+    typical_trigger: "hardware fault, clock/log failure"
+rules:
+  - "Label in order of the first unrecoverable event; if a trial fails for two reasons, record primary + secondary."
+  - "SYSTEM_FAULT trials are reported and also analysed excluding them from the denominator (both numbers shown)."
+  - "P5 instruction-paraphrase failures are attributed to the closest execution label + an instruction tag in the log."
