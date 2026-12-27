@@ -1,0 +1,57 @@
+# PGP-0 provisional task list.
+# Source: docs/pgp-0/protocol-draft-v0.1.md section 3 (verbatim names and criteria).
+# STATUS: DRAFT — provisional until the day-14 freeze. Not a benchmark result.
+protocol_version: pgp-0-v0.1
+status: draft
+freeze_target: day 14
+tasks:
+  - id: T1
+    name: "Pick cube → target zone"
+    success_criterion: "Cube ends inside 10 cm target ring, no contact with gripper at 2 s"
+    time_budget_s: 90
+    status: draft
+  - id: T2
+    name: "Stack block A on block B"
+    success_criterion: "Block A rests on B for 2 s, within 2 cm of B's centre"
+    time_budget_s: 90
+    status: draft
+  - id: T3
+    name: "Drop ball into cup"
+    success_criterion: "Ball is inside cup at end of 2 s settle"
+    time_budget_s: 90
+    status: draft
+  - id: T4
+    name: "Push object to target"
+    success_criterion: "Object's centre inside target zone after push, no lift required"
+    time_budget_s: 90
+    status: draft
+  - id: T5
+    name: "Pick from tray → bin"
+    success_criterion: "Object is in bin, not resting on tray or table"
+    time_budget_s: 90
+    status: draft
+  - id: T6
+    name: "Place ring on peg"
+    success_criterion: "Ring hangs on peg without support for 2 s"
+    time_budget_s: 90
+    status: draft
+  - id: T7
+    name: "Open-lid container → place object"
+    success_criterion: "Lid rotated open ≥ 60° and object inside, lid may be resting open"
+    time_budget_s: 90
+    status: draft
+  - id: T8
+    name: "Sort two objects by colour"
+    success_criterion: "Both objects in correct colour bin"
+    time_budget_s: 90
+    status: draft
+  - id: T9
+    name: "Hand object to marked hand position"
+    success_criterion: "Object released within 8 cm of marked zone, stationary"
+    time_budget_s: 90
+    status: draft
+  - id: T10
+    name: "Press button / toggle switch"
+    success_criterion: "Button pressed (indicator changes state) or switch toggled, held 1 s"
+    time_budget_s: 90
+    status: draft
